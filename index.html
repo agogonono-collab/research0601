@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研究方法實作課：手機成癮與信效度的奇幻旅程</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Hero Header -->
+    <header class="bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-700 text-white py-16 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.1),transparent)]"></div>
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <span class="bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-wider mb-4 inline-block">
+                研究方法與 AI 輔助分析實作
+            </span>
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 mt-2">
+                手機成癮與信效度的奇幻旅程
+            </h1>
+            <p class="text-lg md:text-xl text-purple-100 max-w-3xl mx-auto font-light leading-relaxed">
+                當「主觀感知」遇上「客觀數據」：探索統計背後最真實的人類心理
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 mb-10 border-b border-slate-200 pb-4">
+            <button onclick="switchTab('tab-data')" id="btn-tab-data" class="tab-btn px-6 py-3 rounded-lg text-sm font-medium transition-all duration-300 bg-indigo-600 text-white shadow-md">
+                <i class="fa-solid fa-chart-line mr-2"></i>數據大發現
+            </button>
+            <button onclick="switchTab('tab-deep')" id="btn-tab-deep" class="tab-btn px-6 py-3 rounded-lg text-sm font-medium transition-all duration-300 bg-white text-slate-600 hover:bg-slate-100">
+                <i class="fa-solid fa-magnifying-glass-chart mr-2"></i>理論 vs 現實剖析
+            </button>
+            <button onclick="switchTab('tab-concept')" id="btn-tab-concept" class="tab-btn px-6 py-3 rounded-lg text-sm font-medium transition-all duration-300 bg-white text-slate-600 hover:bg-slate-100">
+                <i class="fa-solid fa-book-open mr-2"></i>信效度知識庫
+            </button>
+            <button onclick="switchTab('tab-guide')" id="btn-tab-guide" class="tab-btn px-6 py-3 rounded-lg text-sm font-medium transition-all duration-300 bg-white text-slate-600 hover:bg-slate-100">
+                <i class="fa-solid fa-chalkboard-user mr-2"></i>課堂互動引導
+            </button>
+        </div>
+
+        <!-- TAB 1: 數據大發現 -->
+        <section id="tab-data" class="tab-content block transition-all duration-500">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 hover:shadow-md transition-shadow">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center text-amber-600">
+                            <i class="fa-solid fa-brain text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs uppercase tracking-wider text-slate-400 font-bold">指標 A</h3>
+                            <h2 class="text-xl font-bold text-slate-800">自覺時間 vs. 手機黏著度</h2>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline space-x-2 mb-4">
+                        <span class="text-5xl font-black text-amber-600">r ≈ 0.30</span>
+                        <span class="text-sm text-slate-500 font-semibold">(顯著低度正相關)</span>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">
+                        當我們請大學生「憑直覺記憶估算每日時間」時，這個數字與量表測得的「手機黏著度（分離焦慮、熬夜、強迫解鎖）」呈現<b>低度正相關</b>。這代表心理上越覺得焦慮的人，會主觀地把時間估算得越長。
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 hover:shadow-md transition-shadow">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+                            <i class="fa-solid fa-mobile-screen-button text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs uppercase tracking-wider text-slate-400 font-bold">指標 B</h3>
+                            <h2 class="text-xl font-bold text-slate-800">系統實際時間 vs. 手機黏著度</h2>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline space-x-2 mb-4">
+                        <span class="text-5xl font-black text-emerald-600">r ≈ 0.03</span>
+                        <span class="text-sm text-slate-500 font-semibold">(幾乎完全無相關)</span>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">
+                        當學生翻開手機設定中的「實際螢幕使用時間（過去 7 天平均時數）」進行相關分析時，結果驚人地呈現<b>近乎無相關</b>！這代表一個人客觀上拿手機的總時數，與他心理上的成癮與焦慮感幾乎是獨立的兩件事。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quiz Section inside Tab 1 -->
+            <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8 border border-indigo-100 max-w-3xl mx-auto">
+                <h3 class="text-xl font-bold text-indigo-900 mb-4 flex items-center">
+                    <i class="fa-solid fa-circle-question mr-2"></i> 腦力激盪：為什麼會有這種現象？
+                </h3>
+                <p class="text-slate-700 mb-6">
+                    理論上來看，手機使用時間應該要和量表分數呈「正相關」，為什麼實際系統記錄出來的結果（0.03）卻不是如此呢？是我們問卷設計出了問題，還是這背後反映了什麼心理效應？
+                </p>
+                <div class="space-y-3">
+                    <button onclick="revealQuizFeedback(1)" class="w-full text-left p-4 bg-white hover:bg-indigo-100 rounded-xl border border-slate-200 transition-colors flex items-center justify-between">
+                        <span>A. 問卷題目一定設計錯了，數據沒有參考價值。</span>
+                        <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                    </button>
+                    <button onclick="revealQuizFeedback(2)" class="w-full text-left p-4 bg-white hover:bg-indigo-100 rounded-xl border border-slate-200 transition-colors flex items-center justify-between">
+                        <span>B. 這是極具學術價值的發現，證明了「物理依賴」與「心理焦慮」是不同維度。</span>
+                        <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                    </button>
+                </div>
+                <div id="quiz-feedback" class="mt-6 p-4 rounded-xl hidden"></div>
+            </div>
+        </section>
+
+        <!-- TAB 2: 理論 vs 現實剖析 -->
+        <section id="tab-deep" class="tab-content hidden">
+            <div class="max-w-4xl mx-auto space-y-8">
+                <h2 class="text-3xl font-bold text-slate-900 text-center mb-6">深度剖析：為何理論與現實會脫節？</h2>
+                
+                <!-- Point 1 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 flex flex-col md:flex-row gap-6">
+                    <div class="md:w-1/3 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-6">
+                        <span class="text-indigo-600 font-bold uppercase tracking-wider text-sm">核心原因一</span>
+                        <h3 class="text-xl font-extrabold text-slate-800 mt-2">概念建構的污染<br><span class="text-sm font-medium text-slate-500">(物理時間 ≠ 心理成癮)</span></h3>
+                        <span class="inline-block bg-indigo-50 text-indigo-700 text-xs px-3 py-1 rounded-full w-max mt-4">證明區別效度</span>
+                    </div>
+                    <div class="md:w-2/3">
+                        <p class="text-slate-600 leading-relaxed">
+                            問卷第 7、8、9 題測量的是<b>「心理成癮與焦慮感」</b>（如：沒手機會莫名焦慮、強迫性立刻查看）。而系統客觀時間測量的是<b>「物理螢幕暴露時間」</b>。<br><br>
+                            大學生的日常生活中，高螢幕時數往往來自於<b>「非成癮性行為」</b>（如：上課查閱大綱、數位影音學習、群組公務通訊）。一個每天看手機 10 小時正事的學生可能毫無分離焦慮，而每天用 3 小時但每兩分鐘強迫解鎖一次的人卻焦慮爆棚。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Point 2 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 flex flex-col md:flex-row gap-6">
+                    <div class="md:w-1/3 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-6">
+                        <span class="text-purple-600 font-bold uppercase tracking-wider text-sm">核心原因二</span>
+                        <h3 class="text-xl font-extrabold text-slate-800 mt-2">主觀感知與記憶扭曲<br><span class="text-sm font-medium text-slate-500">(主觀認知污染)</span></h3>
+                        <span class="inline-block bg-purple-50 text-purple-700 text-xs px-3 py-1 rounded-full w-max mt-4">呈現收斂效度</span>
+                    </div>
+                    <div class="md:w-2/3">
+                        <p class="text-slate-600 leading-relaxed">
+                            為什麼自覺時間與黏著度相關度（$r \approx 0.30$）會顯著高於客觀系統時間？<br><br>
+                            當要求學生「憑直覺估算時間」時，心理上對手機依賴極深、越焦慮的人，在認知上就會產生<b>認知失調</b>。他們會無意識地「主觀放大」並填下較高的自覺時數。這反映了兩個「主觀測量」之間的收斂，而非客觀的事實。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Point 3 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 flex flex-col md:flex-row gap-6">
+                    <div class="md:w-1/3 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-6">
+                        <span class="text-pink-600 font-bold uppercase tracking-wider text-sm">核心原因三</span>
+                        <h3 class="text-xl font-extrabold text-slate-800 mt-2">表面效度與社會讚許<br><span class="text-sm font-medium text-slate-500">(問卷填答心理防衛)</span></h3>
+                        <span class="inline-block bg-pink-50 text-pink-700 text-xs px-3 py-1 rounded-full w-max mt-4">量表品質局限</span>
+                    </div>
+                    <div class="md:w-2/3">
+                        <p class="text-slate-600 leading-relaxed">
+                            當題目問得過於露骨時（如：我沒手機會焦慮），會大幅降低問卷的<b>隱蔽性（表面效度過高）</b>。現代學生極度不希望被貼上「成癮」的負面標籤，容易引發<b>社會期許偏誤（Social Desirability Bias）</b>而故意少勾選；但客觀的系統時間卻無法說謊，從而造成數據對不起來。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: 信效度知識庫 -->
+        <section id="tab-concept" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-slate-900 text-center mb-8">本課程信度與效度概念大統整</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Reliability Column -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-indigo-800 border-b-2 border-indigo-200 pb-2 flex items-center">
+                        <i class="fa-solid fa-scale-balanced mr-2"></i> 信度 (Reliability) - 一致與穩定
+                    </h3>
+                    
+                    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+                        <h4 class="font-bold text-slate-800 mb-2">1. 內部一致性信度 (Internal Consistency)</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            指量表內各題目「是否都朝同一方向測量」。本實作採用 <b>Cronbach's $\alpha$ 係數</b>，越接近 1 代表一致性越高，一般學術要求需達 0.70 以上。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+                        <h4 class="font-bold text-slate-800 mb-2">2. 反向題的清理與轉分 (Reverse Coding)</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            設計反向題（如第 6 題：我可以輕易控制不看手機）是為了檢驗填答者是否認真。在計算 $\alpha$ 前必須「轉分」（在 Google 試算表使用 <code>IFS</code> 或 <code>6 - 得分</code> 翻轉分數），否則會導致信度暴跌。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+                        <h4 class="font-bold text-slate-800 mb-2">3. 刪除雜訊題以優化信度</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            若混入無關干擾題（如火鍋、天氣），在軟體分析中點選「刪除此題後的信度」，會發現刪除後整份量表的 $\alpha$ 顯著提升，這就是剔除「雜訊」以純化量表的過程。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Validity Column -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-purple-800 border-b-2 border-purple-200 pb-2 flex items-center">
+                        <i class="fa-solid fa-bullseye mr-2"></i> 效度 (Validity) - 精準與真實
+                    </h3>
+                    
+                    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+                        <h4 class="font-bold text-slate-800 mb-2">1. 表面效度 (Face Validity) 與專家內容效度</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            <b>表面效度</b>是題目字面上像不像能測出成癮；而<b>專家內容效度</b>是藉由專家審查題目是否具有代表性。兩者在發展量表初期，能幫助我們篩選掉像「火鍋題」這樣的垃圾題目。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+                        <h4 class="font-bold text-purple-700 mb-2">2. 建構效度 - 收斂效度 (Convergent Validity)</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            理論上應該相關的概念，數據上也要高度相關。例如：「自覺時間」與「量表黏著度」都是主觀感受，兩者呈現低度正相關 ($r \approx 0.30$)，符合收斂性質。
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+                        <h4 class="font-bold text-emerald-700 mb-2">3. 建構效度 - 區別效度 (Discriminant Validity)</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            理論上完全不同的概念，數據上應該各自獨立、毫無關聯。例如：「心理成癮焦慮」與「客觀系統暴露時間」是住在不同星球的觀念，相關度接近 0 ($r \approx 0.03$)，證明量表成功與客觀時間劃清界線，具備極佳區別效度。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: 課堂互動引導 -->
+        <section id="tab-guide" class="tab-content hidden">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-indigo-900 text-white rounded-2xl p-8 shadow-xl mb-8">
+                    <h2 class="text-2xl md:text-3xl font-extrabold mb-4">老師專屬：問題導向學習 (PBL) 教學法</h2>
+                    <p class="text-indigo-100 mb-6 font-light leading-relaxed">
+                        親愛的老師，這是一個用「非預期數據」激發學生自主學習的絕佳機會。請依序在課堂上透過以下三步引導學生探討。
+                    </p>
+                    <div class="flex items-center space-x-2 text-indigo-300">
+                        <i class="fa-solid fa-lightbulb text-xl animate-pulse"></i>
+                        <span>提示：可點擊下方步驟的「展示教官引導話術」取得現成引導對話。</span>
+                    </div>
+                </div>
+
+                <!-- Steps -->
+                <div class="space-y-6">
+                    <!-- Step 1 -->
+                    <div class="bg-white rounded-xl border border-slate-100 shadow-sm p-6">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full uppercase">第一步</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2 mb-4">點燃衝突，用 Excel 數據說話</h3>
+                        <p class="text-slate-600 mb-4">
+                            讓學生看著自己算出的相關係數：自覺時間 $r \approx 0.30$、實際系統時間 $r \approx 0.03$。告訴他們：「你們的數據分析，狠狠打了我們直覺一巴掌，這是為什麼？」
+                        </p>
+                        <button onclick="toggleHint('hint-1')" class="text-indigo-600 hover:text-indigo-800 font-bold text-sm flex items-center">
+                            <i class="fa-solid fa-comments mr-1"></i> 展開引導話術與重點提示
+                        </button>
+                        <div id="hint-1" class="hidden mt-4 p-4 bg-slate-50 border-l-4 border-indigo-500 rounded text-slate-700 text-sm whitespace-pre-line leading-relaxed">
+                            <b>引導話術：</b>
+                            「同學們，大家在上週都學會了用 Excel 跑相關分析（Correlation）。你們看著自己算出來的數字：自覺時間 r ≈ 0.3，系統時間 r ≈ 0.03。
+                            如果依照教科書寫的，相關係數接近 0 叫做『無相關』。那這是不是代表我們辛辛苦苦設計的成癮量表根本是無用的廢紙？請各組想想，這 0.03 和 0.3 背後到底藏著什麼人類的認知秘密？」
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white rounded-xl border border-slate-100 shadow-sm p-6">
+                        <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full uppercase">第二步</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2 mb-4">化繁為簡，用戀愛比喻拆解「收斂與區別」</h3>
+                        <p class="text-slate-600 mb-4">
+                            直接丟出學術名詞，學生的腦袋一定會當機。在他們看過 AI 的回答後，用最白話的「戀愛關係」或「言行合一」來幫助學生內化觀念。
+                        </p>
+                        <button onclick="toggleHint('hint-2')" class="text-purple-600 hover:text-purple-800 font-bold text-sm flex items-center">
+                            <i class="fa-solid fa-comments mr-1"></i> 展開引導話術與重點提示
+                        </button>
+                        <div id="hint-2" class="hidden mt-4 p-4 bg-slate-50 border-l-4 border-purple-500 rounded text-slate-700 text-sm whitespace-pre-line leading-relaxed">
+                            <b>引導話術：</b>
+                            「什麼叫收斂和區別效度？老師用談戀愛來舉例：
+                            <b>收斂效度</b>就是『言行合一』。如果他真心愛你，口頭說愛你、每晚打給你、主動送宵夜，這三個不同的行為指標，數據最後應該都要同時很高並朝向同一個焦點（他愛你）前進，這叫收斂。
+                            <b>區別效度</b>就是『界線清晰』。你對男朋友的好（指標A），跟他對路邊陌生學妹的好（指標B），相關度應該是 0。這才證明他對你的好，是具備區別、專一的。
+                            
+                            回頭看數據，你的焦慮度（量表得分）跟系統螢幕時間相關係數只有 0.03，說明了：心理焦慮度跟拿著手機在查資料的物理時間，是兩個獨立、完全不同的宇宙。這證明量表非常乾淨，沒有被背景聽音樂、看簡報查字典的時間所干擾，具備漂亮的區別效度！」
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white rounded-xl border border-slate-100 shadow-sm p-6">
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase">第三步</span>
+                        <h3 class="text-xl font-bold text-slate-800 mt-2 mb-4">批判延伸，從數據導向實務決策</h3>
+                        <p class="text-slate-600 mb-4">
+                            引導學生進行問題解決（PBL），連結未來可能遇到的實務決策場景，建立「數據思維」。
+                        </p>
+                        <button onclick="toggleHint('hint-3')" class="text-emerald-600 hover:text-emerald-800 font-bold text-sm flex items-center">
+                            <i class="fa-solid fa-comments mr-1"></i> 展開引導話術與重點提示
+                        </button>
+                        <div id="hint-3" class="hidden mt-4 p-4 bg-slate-50 border-l-4 border-emerald-500 rounded text-slate-700 text-sm whitespace-pre-line leading-relaxed">
+                            <b>引導話術：</b>
+                            「既然大家結合 AI 工具了解了這個驚人事實。老師想考考你們的政策評估能力：
+                            如果今天軍校長官、或中學班導師說：『為了防止學生手機成癮，我們直接用系統後台限制大家，所有人每天手機只能開機使用 2 小時！』
+                            根據我們這次 150 幾位大學生的真實回收數據（r = 0.03 物理時間跟成癮焦慮無關），請你告訴長官，這種強制限制時間的做法，真的能改善學生的手機成癮與內心分離焦慮嗎？你們小組會如何優化這個政策？」
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6 mt-20 text-center">
+        <div class="max-w-6xl mx-auto">
+            <p class="mb-4">本教材採用「問題導向學習 (PBL)」設計，引導學生透過 Excel、AI 診斷與批判性思考掌握研究方法。</p>
+            <p class="text-xs text-slate-600">&copy; 2026 研究方法實作教學小組. 版權所有.</p>
+        </div>
+    </footer>
+
+    <!-- JS for Interactive elements -->
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Show current tab content
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Reset all tab buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-slate-600', 'hover:bg-slate-100');
+            });
+
+            // Set active button style
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-white', 'text-slate-600', 'hover:bg-slate-100');
+            activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+        }
+
+        // Hint toggle logic
+        function toggleHint(hintId) {
+            const hint = document.getElementById(hintId);
+            if (hint.classList.contains('hidden')) {
+                hint.classList.remove('hidden');
+            } else {
+                hint.classList.add('hidden');
+            }
+        }
+
+        // Quiz feedback logic
+        function revealQuizFeedback(choice) {
+            const feedbackBox = document.getElementById('quiz-feedback');
+            feedbackBox.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800');
+            
+            if (choice === 1) {
+                feedbackBox.classList.add('bg-red-100', 'text-red-800');
+                feedbackBox.innerHTML = `
+                    <p class="font-bold mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> 再想想看！</p>
+                    <p class="text-sm">題目設計並沒有錯。這是因為「物理使用時間」與「心理依賴焦慮」原本就是兩個獨立的概念建構，這在學術研究中正是驗證了這份量表具有優秀的「區別效度」喔！請切換到「理論 vs 現實剖析」看詳細說明。</p>
+                `;
+            } else if (choice === 2) {
+                feedbackBox.classList.add('bg-green-100', 'text-green-800');
+                feedbackBox.innerHTML = `
+                    <p class="font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> 答對了！太有研究者潛力了！</p>
+                    <p class="text-sm">沒錯！客觀手機時數長，有可能是因為正當學習或查閱，不等於心理解鎖焦慮。這項發現反映了「區別效度」與「主客觀感知脫鉤」的重要現象，請切換到「理論 vs 現實剖析」標籤頁看更精彩的學術解密！</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
